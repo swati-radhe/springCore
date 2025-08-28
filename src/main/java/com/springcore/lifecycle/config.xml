@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<beans xmlns="http://www.springframework.org/schema/beans"
+	 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	 xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd">
+         
+         <!-- this will enable all annotations
+         <context:annotation-config  />
+         -->
+	<!-- this is our First bean (Value as a element)-->
+		 <bean class="com.springcore.lifecycle.Price" name="price" init-method="init" destroy-method="end">
+		  <property name="price" value="10" />
+		 </bean>
+		 <bean class="com.springcore.lifecycle.Rate" name="rate">
+		 <property name="rate" value="60" />
+		 </bean>
+		 <bean class="com.springcore.lifecycle.Charge" name="charge">
+		 <property name="type" value="money" />
+		 </bean>
+		 <!-- online for post and pre annotations..-->
+		 <bean class="org.springframework.context.annotation.CommonAnnotationBeanPostProcessor"/>
+	</beans>

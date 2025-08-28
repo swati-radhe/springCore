@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<beans xmlns="http://www.springframework.org/schema/beans"
+	 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	 xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd
+            http://www.springframework.org/schema/util
+           http://www.springframework.org/schema/util/spring-util.xsd">
+           
+     <!-- Standalone List-->
+     <util:list list-class="java.util.Vector" id="myFriends">
+       <value>Sheetal</value>
+       <value>Shraddha</value>
+       <value>Vinita</value>
+     </util:list>
+     
+     <!-- Standalone Map-->
+     <util:map map-class="java.util.TreeMap" id="courses">
+     <entry key="java" value="1000"></entry>
+     <entry key="Spring" value="2000"></entry>
+     <entry key="Mysql" value="5000"></entry>
+     </util:map>
+     
+      <!-- Standalone Set-->
+     <util:set id="num">
+     <value>1</value>
+       <value>2</value>
+       <value>3</value>
+     </util:set>
+
+    <!-- Standalone properties-->
+    <util:properties id="props">
+    <prop key="database">mysql</prop>
+    <prop key="url">mysql:jdbc://localhost:3306</prop>
+    <prop key="driver">com.musql.jdbc.drivermysql</prop>
+    <prop key="username">swati</prop>
+    <prop key="password">swati@123</prop>
+    </util:properties>
+
+     <bean class="com.springcore.standalone.collections.Person" name="person">
+     <property name="friends" ref="myFriends" />
+     <property name="FeeCourse" ref="courses" />
+     <property name="number" ref="num" />
+     <property name="properties" ref="props"></property>
+     </bean>
+		
+	
+	
+	 <!-- more bean definitions go here -->
+	</beans>

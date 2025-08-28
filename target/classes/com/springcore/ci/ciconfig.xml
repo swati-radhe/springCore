@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<beans xmlns="http://www.springframework.org/schema/beans"
+	 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	 xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:c="http://www.springframework.org/schema/c"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd">
+           
+	<bean class="com.springcore.ci.Certificate" name ="certi">
+	   <constructor-arg value="java"/>
+	</bean>
+	
+	<bean class="com.springcore.ci.Person" name="person">
+		<constructor-arg>
+			<value>Swati</value>
+		</constructor-arg>
+		<constructor-arg value="1"/>
+		<constructor-arg>
+			<ref bean="certi"/>
+		</constructor-arg>
+		<constructor-arg>
+		<list>
+		<value>1</value>
+		<value>2</value>
+		</list>
+		</constructor-arg>
+	</bean>	
+	
+	<!-- 
+	  <bean class="com.springcore.ci.Person" name="person" c:name="test" c:id="2" c:certi-ref="certi" />
+	-->
+	<!-- this will create ambiguty
+	<bean class="com.springcore.ci.Addition" name="add">
+		<constructor-arg value="12" type="int"/>
+		<constructor-arg value="15" type="double"/>
+	</bean>
+	-->
+	<bean class="com.springcore.ci.Addition" name="add">
+		<constructor-arg value="12" type="int" index="1"/>
+		<constructor-arg value="15" type="int" />
+	</bean>
+	 <!-- more bean definitions go here -->
+	</beans>

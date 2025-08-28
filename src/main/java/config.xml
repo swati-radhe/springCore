@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<beans xmlns="http://www.springframework.org/schema/beans"
+	 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	 xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd">
+           
+	<!-- this is our First bean (Value as a element)-->
+		 <bean name="student1" class="com.springcore.Student">
+		   <!-- If  we are using Property tag to set values taht means this is our setter injection. -->
+		   <property name="studentID">
+		    <value>
+		      1
+		    </value>
+		   </property>
+		    <property name="studentName">
+		    <value>
+		      swati
+		    </value>		
+		   </property>
+		    <property name="studentAddress">
+		    <value>
+		      Dewlara
+		    </value>
+		   </property>
+		 </bean>
+     <!-- second bean (Value as a attribute)- -->
+     <bean class="com.springcore.Student" name="student2">
+	     <property name="studentID" value="2"/>
+	     <property name="studentName" value="vijya"/>
+	     <property name="studentAddress" value="bhopal"/>
+     </bean>
+		
+	<!-- Third Bean (Using p schema)-->
+	
+	<bean class="com.springcore.Student" name="student3" p:studentID="3" p:studentName="jaya" p:studentAddress="indore"/>
+	
+	 <!-- more bean definitions go here -->
+	</beans>
